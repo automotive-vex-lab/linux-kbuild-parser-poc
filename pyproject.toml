@@ -1,0 +1,19 @@
+[build-system]
+requires = ["wheel", "setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linux-kbuild-cve-poc"
+dynamic = ["version"]
+description = "The PoC for linux CVE filtering using CONFIG"
+readme = "README.md"
+authors = [{name = "Keiya Nobuta"}]
+requires-python=">=3.10"
+license = "GPL-2.0"
+
+[tool.setuptools]
+include-package-data = false
+
+[project.scripts]
+kernelconf-parser = "kernelconf_parser.cli:cli"
+sort-versions = "rough_version.cli_sort:version_sort"
